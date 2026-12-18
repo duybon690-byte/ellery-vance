@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-bg: #0e1113;
+  --color-bg-2: #151a1d;
+  --color-line: #262d31;
+  --color-txt: #e9e6df;
+  --color-dim: #8d9599;
+  --color-amber: #e8b04a;
+  --color-amber-d: #c9922f;
+  --color-neg: #f08a6e;
+  --color-ink: #15191b;
+  --color-case-body: #4b5256;
+  --color-case-line: #c9c5bb;
+  --color-case-accent: #9a6a17;
+  --color-fine: #6b7276;
+  --color-footer: #6c7478;
+  --color-rule: #3a4246;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  background: var(--color-bg);
+  color: var(--color-txt);
+  font-family: var(--font-sans);
+  font-size: 16.5px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 3px;
+}
+
+.image-band {
+  position: relative;
+  height: 460px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-line);
+  filter: grayscale(1) contrast(1.05);
+}
+
+.image-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(rgba(14, 17, 19, 0.25), rgba(14, 17, 19, 0.6));
+  pointer-events: none;
+}
+
+.case-steps {
+  counter-reset: step;
+}
+
+.case-steps > li {
+  counter-increment: step;
+}
+
+.case-steps > li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  top: 20px;
+  left: 0;
+  font-family: var(--font-ibm-plex-mono), ui-monospace, monospace;
+  font-size: 13px;
+  color: #9a6a17;
+}
+
+select {
+  color-scheme: dark;
+}
+
+select option {
+  background: var(--color-bg);
+  color: var(--color-txt);
 }
